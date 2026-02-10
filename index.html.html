@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Preguntados – Teoría Arquitectónica</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    padding: 20px;
+}
+.container {
+    background: white;
+    padding: 20px;
+    max-width: 600px;
+    margin: auto;
+    border-radius: 10px;
+}
+h1 {
+    text-align: center;
+}
+button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    font-size: 16px;
+}
+.correct {
+    background-color: #b6f2c2;
+}
+.incorrect {
+    background-color: #f2b6b6;
+}
+#score {
+    text-align: center;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>🎓 Teoría Arquitectónica</h1>
+<p id="question"></p>
+<div id="answers"></div>
+<p id="feedback"></p>
+<p id="score"></p>
+<button onclick="nextQuestion()">Siguiente</button>
+</div>
+
+<script>
+const questions = [
+{
+question: "¿Qué es un paradigma según Thomas Kuhn?",
+answers: [
+"Una opinión personal del científico",
+"Un conjunto de realizaciones científicas aceptadas por una comunidad",
+"Un método experimental universal",
+"Una verdad absoluta"
+],
+correct: 1,
+explanation: "Para Kuhn, un paradigma es una realización científica aceptada que guía la ciencia normal."
+},
+{
+question: "¿Qué caracteriza al paradigma moderno?",
+answers: [
+"Verdades provisorias y relativas",
+"Predominio del mythos",
+"Confianza absoluta en la razón y la ciencia",
+"Rechazo del progreso"
+],
+correct: 2,
+explanation: "El paradigma moderno confía plenamente en la razón y busca verdades universales."
+},
+{
+question: "¿Qué plantea la posmodernidad sobre la verdad?",
+answers: [
+"Es absoluta y universal",
+"No existe",
+"Es relativa, simbólica e interpretativa",
+"Depende solo de la ciencia"
+],
+correct: 2,
+explanation: "La posmodernidad rechaza verdades universales y propone verdades provisorias."
+},
+{
+question: "¿Qué relación existe entre historia, teoría y crítica según Marina Waisman?",
+answers: [
+"No tienen relación entre sí",
+"La teoría depende solo de la práctica",
+"Son interdependientes",
+"La historia es más importante que la teoría"
+],
+correct: 2,
+explanation: "Waisman afirma que historia, teoría y crítica están estrechamente vinculadas."
+}
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion() {
+    document.getElementById("feedback").innerText = "";
+    const q = questions[current];
+    document.getElementById("question").innerText = q.question;
+    const answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+    q.answers.forEach((ans, i) => {
+        const btn = document.createElement("button");
+        btn.innerText = ans;
+        btn.onclick = () => checkAnswer(i, btn);
+        answersDiv.appendChild(btn);
+    });
+    document.getElementById("score").innerText = `Puntaje: ${score}`;
+}
+
+function checkAnswer(index, btn) {
+    const q = questions[current];
+    if (index === q.correct) {
+        btn.classList.add("correct");
+        score++;
+        document.getElementById("feedback").innerText = "✅ Correcto. " + q.explanation;
+    } else {
+        btn.classList.add("incorrect");
+        document.getElementById("feedback").innerText = "❌ Incorrecto. " + q.explanation;
+    }
+    document.getElementById("score").innerText = `Puntaje: ${score}`;
+}
+
+function nextQuestion() {
+    current++;
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        document.querySelector(".container").innerHTML =
+        `<h1>🎉 Juego terminado</h1>
+         <p>Tu puntaje final es: ${score}/${questions.length}</p>`;
+    }
+}
+
+showQuestion();
+</script>
+</body>
+</html>
